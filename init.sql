@@ -1,0 +1,3 @@
+CREATE DATABASE report_db;
+CREATE DATABASE reputation_db;
+CREATE DATABASE alert_db;
