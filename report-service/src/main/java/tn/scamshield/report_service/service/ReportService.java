@@ -9,11 +9,14 @@ import tn.scamshield.report_service.dto.*;
 import tn.scamshield.report_service.model.*;
 import tn.scamshield.report_service.repository.ReportRepository;
 import tn.scamshield.report_service.client.ReputationClient;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import tn.scamshield.report_service.messaging.*;
 @Service
 @RequiredArgsConstructor
 public class ReportService {
 
     private final ReportRepository repository;
+    private final RabbitTemplate rabbitTemplate;
     private final ReputationClient reputationClient;
     public ReportResponse create(ReportRequest request, String userId) {
         String target = normalize(request.targetType(), request.target());
@@ -26,7 +29,10 @@ public class ReportService {
         report.setCategory(request.category());
         report.setDescription(request.description());
         report.setReporterId(userId);
-        return toResponse(repository.save(report));
+        Report saved = repository.save(report);
+rabbitTemplate.convertAndSend(RabbitConfig.QUEUE,
+        new ReportCreatedEvent(saved.getTargetType().name(), saved.getTarget()));
+return toResponse(saved);
     }
 
     public List<ReportResponse> findMine(String userId) {
