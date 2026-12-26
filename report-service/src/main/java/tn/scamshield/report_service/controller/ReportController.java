@@ -26,4 +26,9 @@ public class ReportController {
     public List<ReportResponse> mine(@RequestHeader("X-User-Id") String userId) {
         return service.findMine(userId);
     }
+    @GetMapping("/check")
+public CheckResponse check(@RequestParam("type") tn.scamshield.report_service.model.TargetType type,
+                           @RequestParam("target") String target) {
+    return service.check(type, target);
+}
 }

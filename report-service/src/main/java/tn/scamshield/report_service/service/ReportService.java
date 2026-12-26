@@ -8,13 +8,13 @@ import org.springframework.web.server.ResponseStatusException;
 import tn.scamshield.report_service.dto.*;
 import tn.scamshield.report_service.model.*;
 import tn.scamshield.report_service.repository.ReportRepository;
-
+import tn.scamshield.report_service.client.ReputationClient;
 @Service
 @RequiredArgsConstructor
 public class ReportService {
 
     private final ReportRepository repository;
-
+    private final ReputationClient reputationClient;
     public ReportResponse create(ReportRequest request, String userId) {
         String target = normalize(request.targetType(), request.target());
         if (repository.existsByReporterIdAndTargetTypeAndTarget(userId, request.targetType(), target)) {
@@ -44,4 +44,11 @@ public class ReportService {
         return new ReportResponse(r.getTargetType(), r.getTarget(), r.getCategory(),
                 r.getDescription(), r.getCreatedAt());
     }
+    public CheckResponse check(TargetType type, String target) {
+    String clean = normalize(type, target);
+    ReputationResponse reputation = reputationClient.get(type, clean);
+    var reports = repository.findByTargetTypeAndTarget(type, clean)
+            .stream().map(this::toResponse).toList();
+    return new CheckResponse(clean, reputation.riskLevel(), reputation.reportCount(), reports);
+}
 }
