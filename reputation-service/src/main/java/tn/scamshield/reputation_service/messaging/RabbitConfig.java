@@ -8,10 +8,12 @@ import org.springframework.context.annotation.*;
 @Configuration
 public class RabbitConfig {
     public static final String QUEUE = "report.created";
-
+    public static final String DANGER_QUEUE = "target.dangerous";
     @Bean
     Queue reportQueue() { return new Queue(QUEUE); }
 
     @Bean
     MessageConverter converter() { return new JacksonJsonMessageConverter(); }
+    @Bean
+Queue dangerQueue() { return new Queue(DANGER_QUEUE); }
 }
