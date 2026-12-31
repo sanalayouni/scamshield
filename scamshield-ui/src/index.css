@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core ScamShield Palette */
+  --color-navy-primary: #071e3d;
+  --color-navy-hover: #0d2c54;
+  --color-navy-container: #1b365d;
+  --color-navy-active-pill: #dce5f8;
+  --color-surface-card: #f7f8fa;
+  --color-surface-alt: #f3f4f6;
+  --color-border-subtle: #e5e7eb;
+  --color-border-crisp: #d6dae2;
+
+  /* Risk Colors */
+  --color-risk-none-text: #4b5563;
+  --color-risk-none-bg: #f1f3f5;
+  --color-risk-suspicious-text: #9a3412;
+  --color-risk-suspicious-bg: #fff1e6;
+  --color-risk-dangerous-text: #9e1b1e;
+  --color-risk-dangerous-bg: #fee4e2;
+  --color-risk-dangerous-btn: #a61c1c;
+
+  /* Typography */
+  --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html, body {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-block;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    user-select: none;
+    vertical-align: middle;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .ss-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .ss-card-soft {
+    background: #f6f7f9;
+    border: 1px solid #eaecf0;
+    border-radius: 16px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .ss-btn-navy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #071e3d;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: background-color 150ms ease, transform 100ms ease;
+  }
+
+  .ss-btn-navy:hover {
+    background-color: #0f2f5c;
+  }
+
+  .ss-btn-navy:active {
+    transform: scale(0.985);
+  }
+
+  .ss-btn-navy:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .ss-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d6dae2;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 9px 18px;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .ss-btn-outline:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .ss-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #9e1b1e;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: background-color 150ms ease, transform 100ms ease;
+  }
+
+  .ss-btn-danger:hover {
+    background-color: #821618;
+  }
+
+  .ss-input {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #d6dae2;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: #0f172a;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+  }
+
+  .ss-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .ss-input:focus {
+    outline: none;
+    border-color: #1b365d;
+    box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
+  }
+}
+
+/* ===== Dark Mode Theme ===== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body,
+html.dark .bg-white {
+  background-color: #0b1220;
+  color: #e2e8f0;
+}
+
+html.dark header.bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.92);
+  border-color: #1e293b;
+}
+
+html.dark footer.bg-white {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+html.dark .ss-card {
+  background-color: #111a2e;
+  border-color: #1e293b;
+}
+
+html.dark .ss-card-soft {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+html.dark .ss-btn-navy {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+html.dark .ss-btn-navy:hover {
+  background-color: #3b82f6;
+}
+
+html.dark .ss-btn-outline {
+  background-color: #111a2e;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+html.dark .ss-btn-outline:hover {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+html.dark .ss-input {
+  background-color: #0b1220;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+html.dark .ss-input::placeholder {
+  color: #64748b;
+}
+
+html.dark .ss-input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+/* Text colors in dark mode */
+html.dark .text-\[\#071E3D\],
+html.dark .text-slate-900 {
+  color: #f1f5f9;
+}
+
+html.dark .text-\[\#1B365D\],
+html.dark .text-\[\#1E293B\],
+html.dark .text-\[\#1F2937\] {
+  color: #e2e8f0;
+}
+
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#475569\],
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+html.dark .text-\[\#64748B\] {
+  color: #8b9bb4;
+}
+
+/* Borders & dividers in dark mode */
+html.dark .border-\[\#EAECF0\],
+html.dark .border-\[\#E5E7EB\],
+html.dark .border-\[\#E2E8F0\],
+html.dark .border-\[\#D6DAE2\],
+html.dark .border-\[\#F1F5F9\] {
+  border-color: #1e293b;
+}
+
+/* Subtle surfaces & pills in dark mode */
+html.dark .bg-\[\#F3F4F6\],
+html.dark .bg-\[\#F1F3F5\],
+html.dark .bg-\[\#F5F7FA\],
+html.dark .bg-\[\#ECEEF2\] {
+  background-color: #1e293b;
+}
+
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #172033;
+}
+
+html.dark .bg-\[\#EEF2FB\],
+html.dark .bg-\[\#E8EEFB\] {
+  background-color: rgba(59, 130, 246, 0.16);
+}
+
+html.dark .bg-\[\#DCE5F8\] {
+  background-color: rgba(59, 130, 246, 0.24);
+  color: #dbeafe;
+}
+
+/* Risk pills & tinted icon boxes in dark mode */
+html.dark .bg-\[\#FEE4E2\],
+html.dark .bg-\[\#FEF0EF\],
+html.dark .bg-\[\#FEF3F2\] {
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+html.dark .text-\[\#9E1B1E\],
+html.dark .text-\[\#B42318\] {
+  color: #fca5a5;
+}
+
+html.dark .border-\[\#FECDCA\] {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+html.dark .bg-\[\#FFF1E6\],
+html.dark .bg-\[\#FFF4ED\] {
+  background-color: rgba(245, 158, 11, 0.16);
+}
+
+html.dark .text-\[\#9A3412\],
+html.dark .text-\[\#C2410C\] {
+  color: #fcd34d;
+}
+
+html.dark .bg-\[\#F0FDF4\] {
+  background-color: rgba(34, 197, 94, 0.14);
+}
+
+html.dark .border-\[\#BBF7D0\] {
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+html.dark .text-\[\#166534\] {
+  color: #86efac;
+}
+
+html.dark .text-\[\#4B5563\] {
+  color: #cbd5e1;
+}
+
+/* Keep logo readable on dark header */
+html.dark .ss-logo-badge {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-radius: 9px;
+  padding: 2px;
+}
+
+/* Keep hover states crisp in dark mode */
+html.dark .hover\:bg-\[\#F3F4F6\]:hover,
+html.dark .hover\:bg-\[\#F8FAFC\]:hover {
+  background-color: #1e293b;
+}
+
+html.dark .hover\:bg-\[\#DCE5F8\]:hover {
+  background-color: rgba(59, 130, 246, 0.28);
+}
+
+html.dark .hover\:border-\[\#CBD5E1\]:hover {
+  border-color: #334155;
+}
+
+html.dark .hover\:text-\[\#071E3D\]:hover {
+  color: #f8fafc;
+}
+
+/* Active target-type pill & dark navy callout cards */
+html.dark button.bg-\[\#071E3D\] {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+html.dark button.bg-white,
+html.dark a.bg-white {
+  background-color: #111a2e;
+  color: #e2e8f0;
+}
+
+html.dark section.bg-\[\#071E3D\] a.bg-white {
+  background-color: #ffffff;
+  color: #071e3d;
+}
